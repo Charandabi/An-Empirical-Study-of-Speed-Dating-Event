@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-30",
+  "_captured_run_id": "r_aee93edb94d54c8e88f9b6099e312484",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SPEED has 90 observations and 40 variables.",
+    "NOTE: PROCEDURE CONTENTS used (Total process time):",
+    "NOTE: PROCEDURE SGPLOT used (Total process time):",
+    "NOTE: PROCEDURE TEMPLATE used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

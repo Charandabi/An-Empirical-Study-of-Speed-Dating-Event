@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30",
+  "_captured_run_id": "r_541893765ddf40198084d6d5384bcc20",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SPEEDDATING has 90 observations and 11 variables.",
+    "NOTE: PROCEDURE LOGISTIC used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

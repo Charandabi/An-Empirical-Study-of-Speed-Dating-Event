@@ -1,0 +1,367 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock sample standing in for speeddating.csv */
+5          data WORK.speed;
+6              infile datalines dlm=' ';
+7              input gender race career_c field_cd goal match dec_o age age_o attr_o sinc_o intel_o fun_o amb_o shar_o imprace imprelig exphappy like pf_o_sha mn_sat :$8. income :$8. go_out sports tvsports exercise dining museums art hiking gaming clubbing reading tv theater movies concerts music shopping yoga;
+8              datalines;
+99         ;
+100        run;
+
+NOTE: The data set WORK.SPEED has 90 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101
+102        PROC CONTENTS DATA=WORK.speed; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103
+104        /* RACE Bar Graph */
+105        ods graphics / reset width=7in height=7in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=7in, format=SVG).
+106
+107        proc sgplot data=WORK.SPEED;
+108        	title height=14pt "Race by Gender";
+109        	footnote2 justify=left height=12pt "1=Black/African American       2=European/Caucasian-American 	3=Latino/Hispanic American      	4=Asian/Pacific Islander/Asian-American 	    5=Native American 	6=Other";
+110        	vbar race / group=gender groupdisplay=cluster fillattrs=(transparency=0.25)
+111        		datalabel stat=percent;
+112        	xaxis label="Race";
+113        	yaxis grid;
+114        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.10 seconds
+      
+
+115
+116        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+117        title;
+118        footnote2;
+119
+120        /* CAREERS Define Pie template */
+121        proc template;
+122        	define statgraph SASStudio.Pie;
+123        		begingraph;
+124        		entrytitle "Career Fields" / textattrs=(size=14);
+125        		entryfootnote halign=left "1= Lawyer     2= Academic/Research     4= Doctor/Medicine     6= Creative Arts/Entertainment     7= General Business    9= International/Humanitarian Affairs"
+126        			/ textattrs=(size=10);
+127        		layout region;
+128        		piechart category=career_c / stat=pct start=90 categorydirection=clockwise
+129        			datalabelattrs=(size=10);
+130        		endlayout;
+131        		endgraph;
+132        	end;
+133        run;
+NOTE: STATGRAPH 'SASStudio.Pie' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134
+135        ods graphics / reset width=7in height=7in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=7in, format=SVG).
+136
+137        proc sgrender template=SASStudio.Pie data=WORK.SPEED;
+138        run;
+NOTE: PROCEDURE SGRENDER used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+139
+140        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+141
+142        /* FIELD OF STUDY Define Pie template */
+143        proc template;
+144        	define statgraph SASStudio.Pie;
+145        		begingraph;
+146        		entrytitle "Fields of Study" / textattrs=(size=14);
+147        		entryfootnote halign=left "1= Law   3= Social Science, Psychologist 5= Engineering   8= Business/Econ/Finance 9= Education, Academia 10= Biological Sciences/Chemistry/Physics 11= Social Work 13=Political Science/International Affairs"
+148        			/ textattrs=(size=10);
+149        		layout region;
+150        		piechart category=field_cd / stat=pct start=90 categorydirection=clockwise
+151        			datalabelattrs=(size=12);
+152        		endlayout;
+153        		endgraph;
+154        	end;
+155        run;
+NOTE: Overwriting existing template/link: SASStudio.Pie
+NOTE: STATGRAPH 'SASStudio.Pie' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156
+157        ods graphics / reset width=6in height=6in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6in, height=6in, format=SVG).
+158
+159        proc sgrender template=SASStudio.Pie data=WORK.SPEED;
+160        run;
+NOTE: PROCEDURE SGRENDER used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+161
+162        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+163
+164
+165        /* GENDERED Field of Study Pie template */
+166        proc template;
+167        	define statgraph SASStudio.Pie;
+168        		begingraph;
+169        		entrytitle "Fields of Study" / textattrs=(size=14);
+170        		entryfootnote halign=left "1= Law   3= Social Science, Psychologist 5= Engineering   8= Business/Econ/Finance 9= Education, Academia 10= Biological Sciences/Chemistry/Physics 11= Social Work 13=Political Science/International Affairs"
+171        			/ textattrs=(size=10);
+172        		layout region;
+173        		piechart category=field_cd / group=gender groupgap=2% stat=pct start=90
+174        			categorydirection=clockwise datalabellocation=inside
+175        			datalabelattrs=(size=12);
+176        		endlayout;
+177        		endgraph;
+178        	end;
+179        run;
+NOTE: Overwriting existing template/link: SASStudio.Pie
+NOTE: STATGRAPH 'SASStudio.Pie' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+180
+181
+182        /* GENDERED Stats for Shared Interested */
+183        ods noproctitle;
+184        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+185
+186        proc means data=WORK.SPEED chartype mean std min max var vardef=df;
+187        	var age_o attr_o sinc_o intel_o fun_o amb_o shar_o imprace imprelig exphappy
+188        		like pf_o_sha;
+189        	class gender;
+190        run;
+NOTE: There were 90 observations read from the data set WORK.SPEED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+191
+192        /* GENDERED SAT SCORES for DESC STATS */
+193
+194        data SPEED; set 	WORK.SPEED;
+195           new = input(mn_sat, 8.);
+196           drop mn_sat;
+197           rename new=mn_sat;
+198        run;
+
+NOTE: There were 90 observations read from the data set WORK.SPEED.
+NOTE: The data set WORK.SPEED has 90 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+199
+200        ods noproctitle;
+201        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+202
+203        proc means data=WORK.SPEED chartype mean std min max var vardef=df;
+204        	var mn_sat;
+205        	class gender;
+206        run;
+NOTE: There were 90 observations read from the data set WORK.SPEED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+207
+208
+209        /* GENDERED SAT SCORES for shared stuff */
+210
+211        data SPEED; set 	WORK.SPEED;
+212           new = input(income, 8.);
+213           drop income;
+214           rename new=income;
+215        run;
+
+NOTE: There were 90 observations read from the data set WORK.SPEED.
+NOTE: The data set WORK.SPEED has 90 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+216
+217
+218        /* GENDERED STATS for activities preferred */
+219        ods noproctitle;
+220        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+221
+222        proc means data=WORK.SPEED chartype mean std min max median var vardef=df
+223        		qmethod=os;
+224        	var go_out sports tvsports exercise dining museums art hiking gaming clubbing
+225        		reading tv theater movies concerts music shopping yoga;
+226        	class gender;
+227        run;
+NOTE: There were 90 observations read from the data set WORK.SPEED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+228
+229        /* Goal for Event by Gender */
+230        ods graphics / reset width=7in height=7in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=7in, format=SVG).
+231
+232        proc sgplot data=WORK.SPEED;
+233        	title height=14pt "Primary Goal for the Event";
+234        	footnote2 justify=left height=12pt "1 = Seemed like a fun night out     2 = To meet new people 	3 = To get a date 	4 = Looking for a serious relationship 	5 = To say I did it 	6 = Other";
+235        	vbar goal / group=gender groupdisplay=cluster datalabel stat=percent;
+236        	yaxis grid;
+237        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+238
+239        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+240        title;
+241        footnote2;
+242
+243        ods graphics / reset width=7in height=7in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=7in, format=SVG).
+244
+245        /* Output of Event */
+246        proc sgplot data=WORK.SPEED;
+247        	title height=14pt "Outcomes";
+248        	footnote2 justify=left height=12pt "0 = Did Not Match     1 = Matched";
+249        	vbar match / group=dec_o groupdisplay=cluster datalabel stat=percent;
+250        	xaxis label="Match";
+251        	yaxis grid;
+252        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+253
+254        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+255        title;
+256        footnote2;
+257
+258        /* Histogram for Age */
+259        ods graphics / reset width=7in height=7in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=7in, format=SVG).
+260
+261        proc sgplot data=WORK.SPEED;
+262        	title height=14pt "Distribution by Age";
+263        	histogram age / showbins nbins=16 fillattrs=(color=CXdc20e2 transparency=0.25);
+264        	xaxis label="Age";
+265        	yaxis grid;
+266        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+267
+268        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+269        title;
+270
+271        /* Histogram for Age : Women V Men*/
+272        ods graphics / reset width=7in height=7in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=7in, height=7in, format=SVG).
+273
+274        proc sort data=WORK.SPEED out=_HistogramTaskData;
+275        	by gender;
+276        run;
+NOTE: There were 90 observations read from the data set WORK.SPEED.
+NOTE: The data set WORK._HISTOGRAMTASKDATA has 90 observations and 40 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+277
+278        proc sgplot data=_HistogramTaskData;
+279        	by gender;
+280        	title height=14pt "Distribution of Age by Gender";
+281        	histogram age / showbins nbins=15 fillattrs=(color=CX248b7f transparency=0.25);
+282        	xaxis grid label="Age";
+283        	yaxis grid;
+284        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+285
+286        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+287        title;
+288
+289        proc datasets library=WORK noprint;
+290        	delete _HistogramTaskData;
+291        	run;
+NOTE: Deleting WORK._HISTOGRAMTASKDATA (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

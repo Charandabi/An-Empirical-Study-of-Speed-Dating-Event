@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_descriptive_stats",
+  "source_file": "2_descriptive_statistics.sas",
+  "source_blob_sha": "a2661238c5e2bfd669419d53a95bfcb6e8e1efb0",
+  "source_commit": "8d368fbf703aebe4c34861fcd960e8c534e3d442",
+  "notes": "mock datalines sample (90 rows) replaces the external CSV; analysis steps unchanged"
+}

@@ -1,0 +1,446 @@
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     1
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.SPEEDDATING
+                                      Response Variable          dec_o           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     45
+                                           Number of Observations Used     45
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  dec_o  Frequency
+
+                                                     1      1         21
+                                                     2      0         24
+
+                                            Probability modeled is dec_o=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           64.183      62.295
+                                            SC            65.990      78.555
+                                            -2 Log L      62.183      44.295
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     17.8884      8      0.0221
+                                    Score                14.8247      8      0.0626
+                                    Wald                  9.8788      8      0.2736
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1   -9.1163    4.4576      4.1824      0.0408
+                              attr_o         1    1.0761    0.3623      8.8227      0.0030
+                              sinc_o         1    0.0229    0.2035      0.0127      0.9104
+                              intel_o        1   -0.0196    0.2114      0.0086      0.9260
+                              fun_o          1    0.0473    0.2734      0.0299      0.8627
+                              amb_o          1    0.2272    0.2307      0.9700      0.3247
+                              shar_o         1    0.1433    0.2748      0.2717      0.6022
+                              imprace        1   -0.1337    0.1772      0.5691      0.4506
+                              imprelig       1    0.0668    0.1568      0.1816      0.6700
+
+
+                                                 Odds Ratio Estimates         
+
+                                                      Point      95% Wald
+                                         Effect    Estimate  Confidence Limits
+                                         --------  --------  --------  -------
+                                         attr_o       2.933     1.442    5.967
+                                         sinc_o       1.023     0.687    1.525
+                                         intel_o      0.981     0.648    1.484
+                                         fun_o        1.048     0.613    1.792
+                                         amb_o        1.255     0.799    1.973
+                                         shar_o       1.154     0.673    1.978
+                                         imprace      0.875     0.618    1.238
+                                         imprelig     1.069     0.786    1.454
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   84.3  Somers' D  0.687
+                             Percent Discordant   15.7  Gamma      0.687
+                             Percent Tied          0.0  Tau-a      0.349
+                             Pairs                 504  c          0.843
+
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     2
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.SPEEDDATING
+                                      Response Variable          dec_o           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     45
+                                           Number of Observations Used     45
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  dec_o  Frequency
+
+                                                     1      1         17
+                                                     2      0         28
+
+                                            Probability modeled is dec_o=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           61.667      67.201
+                                            SC            63.474      83.461
+                                            -2 Log L      59.667      49.201
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     10.4656      8      0.2339
+                                    Score                 9.1973      8      0.3259
+                                    Wald                  7.2630      8      0.5085
+
+
+                                        Analysis of Maximum Likelihood Estimates          
+
+                                                          Standard        Wald            
+                              Parameter     DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                              ---------  -----  --------  --------  ----------  ----------
+                              Intercept      1   -7.8940    4.1793      3.5677      0.0589
+                              attr_o         1    0.4727    0.2617      3.2620      0.0709
+                              sinc_o         1    0.1107    0.2491      0.1975      0.6568
+                              intel_o        1   -0.1812    0.2098      0.7458      0.3878
+                              fun_o          1    0.0636    0.2584      0.0605      0.8056
+                              amb_o          1    0.4632    0.2907      2.5398      0.1110
+                              shar_o         1    0.1102    0.2291      0.2312      0.6306
+                              imprace        1   -0.0467    0.1537      0.0922      0.7614
+                              imprelig       1    0.1717    0.1390      1.5255      0.2168
+
+
+                                                 Odds Ratio Estimates         
+
+                                                      Point      95% Wald
+                                         Effect    Estimate  Confidence Limits
+                                         --------  --------  --------  -------
+                                         attr_o       1.604     0.961    2.680
+                                         sinc_o       1.117     0.686    1.820
+                                         intel_o      0.834     0.553    1.259
+                                         fun_o        1.066     0.642    1.768
+                                         amb_o        1.589     0.899    2.809
+                                         shar_o       1.116     0.713    1.749
+                                         imprace      0.954     0.706    1.290
+                                         imprelig     1.187     0.904    1.559
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   79.0  Somers' D  0.580
+                             Percent Discordant   21.0  Gamma      0.580
+                             Percent Tied          0.0  Tau-a      0.279
+                             Pairs                 476  c          0.790
+
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     3
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.SPEEDDATING
+                                      Response Variable          dec_o           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     90
+                                           Number of Observations Used     90
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  dec_o  Frequency
+
+                                                     1      1         38
+                                                     2      0         52
+
+                                            Probability modeled is dec_o=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          124.580     127.536
+                                            SC           127.080     170.033
+                                            -2 Log L     122.580      93.536
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     29.0437     16      0.0236
+                                    Score                24.7007     16      0.0753
+                                    Wald                 17.5703     16      0.3497
+
+
+                                        Analysis of Maximum Likelihood Estimates             
+
+                                                             Standard        Wald            
+                           Parameter           DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                           ---------------  -----  --------  --------  ----------  ----------
+                           Intercept            1   -8.4849    3.0538      7.7197      0.0055
+                           attr_o               1    0.4868    0.2551      3.6411      0.0564
+                           sinc_o               1    0.1292    0.2340      0.3049      0.5808
+                           intel_o              1   -0.1798    0.2107      0.7282      0.3935
+                           fun_o                1    0.0804    0.2452      0.1076      0.7429
+                           amb_o                1    0.4815    0.2795      2.9667      0.0850
+                           shar_o               1    0.1282    0.2133      0.3611      0.5479
+                           imprace              1   -0.0458    0.1546      0.0878      0.7669
+                           imprelig             1    0.1766    0.1379      1.6402      0.2003
+                           imprace*gender       1   -0.0971    0.2291      0.1798      0.6716
+                           imprelig*gender      1   -0.1176    0.1996      0.3471      0.5558
+                           attr_o*gender        1    0.5636    0.3973      2.0129      0.1560
+                           sinc_o*gender        1   -0.1166    0.2887      0.1631      0.6863
+                           intel_o*gender       1    0.1500    0.2923      0.2635      0.6077
+                           fun_o*gender         1   -0.0496    0.3364      0.0217      0.8828
+                           amb_o*gender         1   -0.2607    0.3513      0.5507      0.4580
+                           shar_o*gender        1  -0.00222    0.3108      0.0001      0.9943
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   81.9  Somers' D  0.639
+                             Percent Discordant   18.1  Gamma      0.639
+                             Percent Tied          0.0  Tau-a      0.315
+                             Pairs                1976  c          0.819
+
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     4
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.SPEEDDATING
+                                      Response Variable          dec_o           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     90
+                                           Number of Observations Used     90
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  dec_o  Frequency
+
+                                                     1      1         38
+                                                     2      0         52
+
+                                            Probability modeled is dec_o=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          124.580     120.730
+                                            SC           127.080     153.227
+                                            -2 Log L     122.580      94.730
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     27.8502     12      0.0058
+                                    Score                23.8228     12      0.0215
+                                    Wald                 17.7083     12      0.1248
+
+
+                                        Analysis of Maximum Likelihood Estimates             
+
+                                                             Standard        Wald            
+                           Parameter           DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                           ---------------  -----  --------  --------  ----------  ----------
+                           Intercept            1   -7.6818    2.8248      7.3952      0.0065
+                           attr_o               1    0.6130    0.2301      7.0941      0.0077
+                           sinc_o               1    0.0387    0.1559      0.0615      0.8041
+                           intel_o              1   -0.1245    0.2061      0.3647      0.5459
+                           fun_o                1    0.0303    0.1820      0.0277      0.8679
+                           amb_o                1    0.2982    0.1728      2.9806      0.0843
+                           shar_o               1    0.0970    0.1688      0.3298      0.5657
+                           imprace              1   0.00271    0.1486      0.0003      0.9854
+                           imprelig             1    0.1880    0.1339      1.9717      0.1603
+                           imprace*gender       1   -0.1638    0.2177      0.5663      0.4517
+                           imprelig*gender      1   -0.1597    0.1920      0.6919      0.4055
+                           attr_o*gender        1    0.3487    0.3138      1.2352      0.2664
+                           intel_o*gender       1    0.0236    0.2670      0.0078      0.9295
+
+
+                                                 Odds Ratio Estimates        
+
+                                                     Point      95% Wald
+                                          Effect  Estimate  Confidence Limits
+                                          ------  --------  --------  -------
+                                          sinc_o     1.039     0.766    1.411
+                                          fun_o      1.031     0.721    1.473
+                                          amb_o      1.347     0.960    1.890
+                                          shar_o     1.102     0.791    1.534
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   81.6  Somers' D  0.633
+                             Percent Discordant   18.4  Gamma      0.633
+                             Percent Tied          0.0  Tau-a      0.312
+                             Pairs                1976  c          0.816
+
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     5
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.SPEEDDATING
+                                      Response Variable          dec_o           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     90
+                                           Number of Observations Used     90
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  dec_o  Frequency
+
+                                                     1      1         38
+                                                     2      0         52
+
+                                            Probability modeled is dec_o=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          124.580     117.927
+                                            SC           127.080     142.925
+                                            -2 Log L     122.580      97.927
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     24.6527      9      0.0034
+                                    Score                21.6240      9      0.0102
+                                    Wald                 16.7443      9      0.0529
+
+
+                                       Analysis of Maximum Likelihood Estimates             
+
+                                                            Standard        Wald            
+                           Parameter          DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                           --------------  -----  --------  --------  ----------  ----------
+                           Intercept           1   -8.2702    3.0802      7.2088      0.0073
+                           attr_o              1    0.6382    0.2216      8.2978      0.0040
+                           sinc_o              1    0.0486    0.1531      0.1006      0.7511
+                           intel_o             1   -0.0474    0.1887      0.0629      0.8019
+                           fun_o               1    0.1037    0.1809      0.3289      0.5663
+                           amb_o               1    0.2637    0.1669      2.4966      0.1141
+                           shar_o              1    0.1048    0.1593      0.4328      0.5106
+                           age_o               1    0.0198    0.0586      0.1136      0.7361
+                           attr_o*gender       1    0.1558    0.2460      0.4010      0.5265
+                           intel_o*gender      1   -0.0341    0.2389      0.0204      0.8865
+
+
+                                                 Odds Ratio Estimates        
+
+                                                     Point      95% Wald
+                                          Effect  Estimate  Confidence Limits
+                                          ------  --------  --------  -------
+                                          sinc_o     1.050     0.778    1.417
+                                          fun_o      1.109     0.778    1.581
+                                          amb_o      1.302     0.939    1.805
+                                          shar_o     1.110     0.813    1.517
+                                          age_o      1.020     0.909    1.144
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   78.9  Somers' D  0.579
+                             Percent Discordant   21.1  Gamma      0.579
+                             Percent Tied          0.0  Tau-a      0.286
+                             Pairs                1976  c          0.789
+
