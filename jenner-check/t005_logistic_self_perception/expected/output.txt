@@ -1,0 +1,179 @@
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.SPEEDDATE         Observations          90
+                          Member Type          DATA                   Variables             12
+                          Engine               PARQUET                Indexes               0
+                          Created              12/30/2026 09:05:05    Observation Length    96
+                          Last Modified        12/30/2026 09:05:05    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    84
+Filename            /tmp/work/r_d2e7a02a3d464e829607da6ec3a490d5/work/e2605dca-9f63-4fb8-b279-d384cb38957f/speeddate.par
+                    quet
+Release Created     1.5.150
+Host Created        LINUX
+Inode Number        2191440
+Access Permission   rw-r--r--
+File Size (bytes)   7852
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                             12    amb3_1      Num       8
+                                              7    amb_o       Num       8
+                                              8    attr3_1     Num       8
+                                              3    attr_o      Num       8
+                                              2    dec_o       Num       8
+                                             11    fun3_1      Num       8
+                                              6    fun_o       Num       8
+                                              1    gender      Num       8
+                                             10    intel3_1    Num       8
+                                              5    intel_o     Num       8
+                                              9    sinc3_1     Num       8
+                                              4    sinc_o      Num       8
+
+                                                   The Jenner System            09:05 Wednesday, December 30, 2026     2
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.SPEEDDATE  
+                                      Response Variable          dec_o           
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     90
+                                           Number of Observations Used     90
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  dec_o  Frequency
+
+                                                     1      0         43
+                                                     2      1         47
+
+                                            Probability modeled is dec_o=1.
+
+
+                                                Class Level Information  
+
+                                                                Design
+                                              Class   Value   Variables
+                                              ------  -----  -----  -----
+                                              gender  0          1      0
+                                                      1          0      1
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC          126.589     130.344
+                                            SC           129.088     157.842
+                                            -2 Log L     124.589     108.344
+
+
+                                    R-Square  0.1651  Max-rescaled R-Square  0.2203
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     16.2446     10      0.0928
+                                    Score                13.5207     10      0.1960
+                                    Wald                  9.9681     10      0.4433
+
+
+                                              Type 3 Analysis of Effects           
+
+                                                                   Wald            
+                                    Effect               DF  Chi-Square  Pr > ChiSq
+                                    ----------------  -----  ----------  ----------
+                                    attrdiff              1      0.7588      0.3837
+                                    sincdiff              1      5.7505      0.0165
+                                    inteldiff             1      4.5332      0.0332
+                                    fundiff               1      0.3187      0.5724
+                                    ambdiff               1      3.0673      0.0799
+                                    attrdiff*gender       1      1.0102      0.3149
+                                    sincdiff*gender       1      1.4685      0.2256
+                                    inteldiff*gender      1      4.4164      0.0356
+                                    fundiff*gender        1      0.1818      0.6698
+                                    ambdiff*gender        1      2.4465      0.1178
+
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                                                                 Standard        Wald            
+                       Parameter                   DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                       ----------------  -----  -----  --------  --------  ----------  ----------
+                       Intercept                    1   -0.2787    0.6430      0.1879      0.6647
+                       attrdiff                     1   -0.3505    0.3014      1.3526      0.2448
+                       sincdiff                     1    0.5971    0.2545      5.5063      0.0189
+                       inteldiff                    1    0.9748    0.4065      5.7515      0.0165
+                       fundiff                      1   -0.1750    0.2433      0.5174      0.4719
+                       ambdiff                      1   -0.6537    0.3317      3.8854      0.0487
+                       attrdiff*gender   0          1    0.3615    0.3596      1.0102      0.3149
+                       attrdiff*gender   1          0         0         .           .           .
+                       sincdiff*gender   0          1   -0.3795    0.3131      1.4685      0.2256
+                       sincdiff*gender   1          0         0         .           .           .
+                       inteldiff*gender  0          1   -0.9465    0.4504      4.4164      0.0356
+                       inteldiff*gender  1          0         0         .           .           .
+                       fundiff*gender    0          1    0.1435    0.3366      0.1818      0.6698
+                       fundiff*gender    1          0         0         .           .           .
+                       ambdiff*gender    0          1    0.6053    0.3870      2.4465      0.1178
+                       ambdiff*gender    1          0         0         .           .           .
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   71.4  Somers' D  0.429
+                             Percent Discordant   28.6  Gamma      0.429
+                             Percent Tied          0.0  Tau-a      0.216
+                             Pairs                2021  c          0.714
+
+
+                                       Partition for the Hosmer and Lemeshow Test     
+
+                                                    dec_o = 1           dec_o = 0
+                                  Group  Total  Observed  Expected  Observed  Expected
+                                  -----  -----  --------  --------  --------  --------
+                                      1      9         3      1.34         6      7.66
+                                      2      9         3      3.26         6      5.74
+                                      3      9         4      3.78         5      5.22
+                                      4      9         4      4.07         5      4.93
+                                      5      9         4      4.44         5      4.56
+                                      6      9         2      4.72         7      4.28
+                                      7      9         5      5.13         4      3.87
+                                      8      9         5      5.60         4      3.40
+                                      9      9         8      6.45         1      2.55
+                                     10      9         9      8.21         0      0.79
+
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square     DF  Pr > ChiSq
+                                        ----------  -----  ----------
+                                            8.1835      8      0.4158
+

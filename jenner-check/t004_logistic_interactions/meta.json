@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_logistic_interactions",
+  "source_file": "4_logistic_regression_b.sas",
+  "source_blob_sha": "7b5e68b649999563d202b1cf505d05e695c26cb6",
+  "source_commit": "8d368fbf703aebe4c34861fcd960e8c534e3d442",
+  "notes": "mock datalines sample (90 rows) replaces the external CSV; analysis steps unchanged"
+}

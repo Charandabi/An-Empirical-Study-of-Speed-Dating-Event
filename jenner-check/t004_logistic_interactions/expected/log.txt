@@ -1,0 +1,157 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* mock sample standing in for WORK.speeddating */
+4          data WORK.speeddating;
+5              infile datalines dlm=' ';
+6              input gender dec_o attr_o sinc_o intel_o fun_o amb_o shar_o imprace imprelig age_o;
+7              datalines;
+98         ;
+99         run;
+
+NOTE: The data set WORK.SPEEDDATING has 90 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        data speeddating; set work.speeddating;
+102        run;
+
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATING.
+NOTE: The data set WORK.SPEEDDATING has 90 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103
+104
+105        /* Logistic Regression Model 4 */
+106        /* basically Model 3, with gender restricted to Males and the addition of imprace and imprelig */
+107        proc logistic data=work.speeddating (where=(gender=1)) descending;
+108        	model dec_o =
+109        		attr_o
+110        		sinc_o
+111        		intel_o
+112        		fun_o
+113        		amb_o
+114        		shar_o
+115        		imprace
+116        		imprelig;
+117        run;
+NOTE: PROC LOGISTIC is modeling the probability that dec_o=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 45 observations read from the data set WORK.SPEEDDATING.
+      WHERE gender=1;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118
+119
+120        /* Logistic Regression Model 5 */
+121        /* basically Model 3, with gender restricted to Females and the addition of imprace and imprelig */
+122        proc logistic data=work.speeddating (where=(gender=0)) descending;
+123        	model dec_o =
+124        		attr_o
+125        		sinc_o
+126        		intel_o
+127        		fun_o
+128        		amb_o
+129        		shar_o
+130        		imprace
+131        		imprelig;
+132        run;
+NOTE: PROC LOGISTIC is modeling the probability that dec_o=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 45 observations read from the data set WORK.SPEEDDATING.
+      WHERE gender=0;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134        /* Logistic Regression Model 6 */
+135        /* basically Model 3, with no gender restricted  and the addition of the interaction with gener and imprace/imprelig respectively */
+136        proc logistic data=work.speeddating descending;
+137        	model dec_o =
+138        		attr_o
+139        		sinc_o
+140        		intel_o
+141        		fun_o
+142        		amb_o
+143        		shar_o
+144        		imprace
+145        		imprelig
+146        		imprace*gender
+147        		imprelig*gender
+148        		attr_o*gender
+149        		sinc_o*gender
+150        		intel_o*gender
+151        		fun_o*gender
+152        		amb_o*gender
+153        		shar_o*gender;
+154        run;
+NOTE: PROC LOGISTIC is modeling the probability that dec_o=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATING.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+155
+156        /* Modification to highlight that since there was no signifance for males or females, then interaction also does have significance */
+157        /* Included only significant interactions from the attributes */
+158        /* Indepht of Model not needed */
+159        proc logistic data=work.speeddating descending;
+160        	model dec_o =
+161        		attr_o
+162        		sinc_o
+163        		intel_o
+164        		fun_o
+165        		amb_o
+166        		shar_o
+167        		imprace
+168        		imprelig
+169        		imprace*gender
+170        		imprelig*gender
+171        		attr_o*gender
+172        		intel_o*gender;
+173        run;
+NOTE: PROC LOGISTIC is modeling the probability that dec_o=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATING.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+174
+175        /* Logistic Regression Model 6 */
+176        /* basically Model 3, with the addition of age and significant interactions*/
+177        proc logistic data=work.speeddating descending;
+178        	model dec_o =
+179        		attr_o
+180        		sinc_o
+181        		intel_o
+182        		fun_o
+183        		amb_o
+184        		shar_o
+185        		age_o
+186        		attr_o*gender
+187        		intel_o*gender;
+188
+189        run;
+NOTE: PROC LOGISTIC is modeling the probability that dec_o=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATING.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

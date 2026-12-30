@@ -1,0 +1,74 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          /*
+6          filename ref1 "/folders/myfolders/Project/Data/speed-dating_zip/data/speed-dating_json.json";
+7          libname proj JSON fileref=ref1;
+8          */
+9
+10         /*Investigation of this JSON file shows that it doesn't include all important variables we need for the study.
+11         Thus, we import the CSV file.*/
+12
+13         /* mock sample standing in for Speed Dating Data-1.csv */
+14         data WORK.speeddate;
+15             infile datalines dlm=' ';
+16             input gender dec_o attr_o sinc_o intel_o fun_o amb_o attr3_1 sinc3_1 intel3_1 fun3_1 amb3_1;
+17             datalines;
+108        ;
+109        run;
+
+NOTE: The data set WORK.SPEEDDATE has 90 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111        PROC CONTENTS DATA=WORK.speeddate; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        /*Total rows: 8378Total columns: 195*/
+114
+115        /*8.The effect of self-perception */
+116
+117        data WORK.SPEEDDATE; set WORK.SPEEDDATE;
+118        	attrdiff=abs(attr3_1 - attr_o);
+119        	sincdiff=abs(sinc3_1 - sinc_o);
+120        	inteldiff=abs(intel3_1-intel_o);
+121        	fundiff=abs(fun3_1-fun_o);
+122        	ambdiff=abs(amb3_1-amb_o);
+123        run;
+
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATE.
+NOTE: The data set WORK.SPEEDDATE has 90 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        ods noproctitle;
+126        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+127
+128        proc logistic data=WORK.SPEEDDATE plots=(effect);
+129        	class gender / param=glm;
+130        	model dec_o(event='1')=attrdiff sincdiff inteldiff fundiff ambdiff
+131        	attrdiff*gender sincdiff*gender inteldiff*gender fundiff*gender ambdiff*gender/ lackfit rsquare
+132        		link=logit technique=fisher;
+133        run;
+NOTE: PROC LOGISTIC is modeling the probability that dec_o=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 90 observations read from the data set WORK.SPEEDDATE.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+134

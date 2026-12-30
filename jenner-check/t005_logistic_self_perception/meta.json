@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_logistic_self_perception",
+  "source_file": "4_logistic_regression_c.sas",
+  "source_blob_sha": "b7db72f4eb936ff3c652f48440dda9c3f24eb63a",
+  "source_commit": "8d368fbf703aebe4c34861fcd960e8c534e3d442",
+  "notes": "mock datalines sample (90 rows) replaces the external CSV; analysis steps unchanged"
+}
